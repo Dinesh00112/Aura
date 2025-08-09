@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Your Premium Ride Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Aura</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-item active" data-page="home">Home</a>
+                <a href="#" class="nav-item" data-page="booking">Book Ride</a>
+                <a href="#" class="nav-item" data-page="history">History</a>
+                <a href="#" class="nav-item" data-page="profile">Profile</a>
+                <a href="#" class="nav-item" id="logout-btn">Logout</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            Your Premium Ride
+                            <span class="gradient-text">Experience</span>
+                        </h1>
+                        <p class="hero-subtitle">Safe, reliable, and luxurious transportation at your fingertips</p>
+                        <button class="cta-button" onclick="showPage('booking')">
+                            Book Your Ride
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="car-animation">
+                            <div class="car">
+                                <div class="car-body"></div>
+                                <div class="car-wheel car-wheel-front"></div>
+                                <div class="car-wheel car-wheel-rear"></div>
+                            </div>
+                            <div class="road"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose Aura?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card" data-aos="fade-up">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Safe & Secure</h3>
+                            <p>All drivers are verified and vehicles are regularly inspected</p>
+                        </div>
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Always On Time</h3>
+                            <p>Efficient routing and real-time tracking ensure punctual arrivals</p>
+                        </div>
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>Premium Quality</h3>
+                            <p>Luxury vehicles and professional drivers for the best experience</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Booking Page -->
+        <div id="booking-page" class="page">
+            <section class="booking-section">
+                <div class="container">
+                    <div class="booking-container">
+                        <div class="booking-form">
+                            <h2 class="page-title">Book Your Ride</h2>
+                            
+                            <div class="input-group">
+                                <div class="input-container">
+                                    <i class="fas fa-map-marker-alt pickup-icon"></i>
+                                    <input type="text" id="pickup-location" placeholder="Pickup location" class="location-input">
+                                </div>
+                                
+                                <div class="location-swap">
+                                    <button class="swap-btn" onclick="swapLocations()">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="input-container">
+                                    <i class="fas fa-map-marker-alt destination-icon"></i>
+                                    <input type="text" id="destination" placeholder="Where to?" class="location-input">
+                                </div>
+                            </div>
+
+                            <div class="ride-options">
+                                <h3>Choose Your Ride</h3>
+                                <div class="ride-types">
+                                    <div class="ride-type active" data-type="standard">
+                                        <div class="ride-icon">🚗</div>
+                                        <div class="ride-info">
+                                            <div class="ride-name">Aura Standard</div>
+                                            <div class="ride-price">₹125</div>
+                                            <div class="ride-time">4 min away</div>
+                                        </div>
+                                    </div>
+                                    <div class="ride-type" data-type="premium">
+                                        <div class="ride-icon">🚙</div>
+                                        <div class="ride-info">
+                                            <div class="ride-name">Aura Premium</div>
+                                            <div class="ride-price">₹188</div>
+                                            <div class="ride-time">6 min away</div>
+                                        </div>
+                                    </div>
+                                    <div class="ride-type" data-type="luxury">
+                                        <div class="ride-icon">🚖</div>
+                                        <div class="ride-info">
+                                            <div class="ride-name">Aura Luxury</div>
+                                            <div class="ride-price">₹289</div>
+                                            <div class="ride-time">8 min away</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="book-ride-btn" onclick="bookRide()">
+                                <span class="btn-text">Book Aura Standard</span>
+                                <div class="button-loader hidden">
+                                    <div class="spinner"></div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="map-container">
+                            <div class="map-header">
+                                <div class="map-controls">
+                                    <button class="map-control-btn active" id="pickup-mode-btn">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Set Pickup
+                                    </button>
+                                    <button class="map-control-btn" id="destination-mode-btn">
+                                        <i class="fas fa-flag-checkered"></i>
+                                        Set Destination
+                                    </button>
+                                </div>
+                                <div class="map-info">
+                                    <span id="map-instruction">Click on the map to set pickup location</span>
+                                </div>
+                            </div>
+                            <div class="map" id="map"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Ride Status Modal -->
+        <div id="ride-status-modal" class="modal">
+            <div class="modal-content">
+                <div class="ride-status">
+                    <div class="status-header">
+                        <h3 id="status-title">Finding your driver...</h3>
+                        <button class="close-btn" onclick="closeRideStatus()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="driver-info hidden" id="driver-info">
+                        
+                        <div class="driver-details">
+                            <div class="driver-name" id="driver-name">Rajesh Kumar</div>
+                            <div class="driver-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-score">4.9</span>
+                            </div>
+                            <div class="car-details" id="car-details">Maruti Swift • MH 01 AB 1234</div>
+                        </div>
+                    </div>
+
+                    <div class="status-progress">
+                        <div class="progress-steps">
+                            <div class="step active" id="step-finding">
+                                <div class="step-icon">🔍</div>
+                                <div class="step-text">Finding Driver</div>
+                            </div>
+                            <div class="step" id="step-arriving">
+                                <div class="step-icon">🚗</div>
+                                <div class="step-text">Driver Arriving</div>
+                            </div>
+                            <div class="step" id="step-pickup">
+                                <div class="step-icon">📍</div>
+                                <div class="step-text">Pickup</div>
+                            </div>
+                            <div class="step" id="step-destination">
+                                <div class="step-icon">🎯</div>
+                                <div class="step-text">Destination</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eta-info">
+                        <div class="eta-time" id="eta-time">Estimated arrival: 4 minutes</div>
+                    </div>
+
+                    <div class="ride-actions">
+                        <button class="contact-btn">
+                            <i class="fas fa-phone"></i>
+                            Call Driver
+                        </button>
+                        <button class="message-btn">
+                            <i class="fas fa-comment"></i>
+                            Message
+                        </button>
+                        <button class="cancel-btn" onclick="cancelRide()">
+                            Cancel Ride
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div id="history-page" class="page">
+            <section class="history-section">
+                <div class="container">
+                    <h2 class="page-title">Ride History</h2>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="ride-date">Today, 2:30 PM</div>
+                            <div class="ride-route">
+                                <div class="route-info">
+                                    <span class="from">Connaught Place</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="to">IGI Airport Terminal 3</span>
+                                </div>
+                                <div class="ride-details">
+                                    <span class="ride-type">Aura Premium</span>
+                                    <span class="ride-price">₹245</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="ride-date">Yesterday, 8:15 AM</div>
+                            <div class="ride-route">
+                                <div class="route-info">
+                                    <span class="from">Home</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="to">Cyber City, Gurgaon</span>
+                                </div>
+                                <div class="ride-details">
+                                    <span class="ride-type">Aura Standard</span>
+                                    <span class="ride-price">₹123</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="ride-date">Dec 15, 6:45 PM</div>
+                            <div class="ride-route">
+                                <div class="route-info">
+                                    <span class="from">Khan Market</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="to">Home</span>
+                                </div>
+                                <div class="ride-details">
+                                    <span class="ride-type">Aura Luxury</span>
+                                    <span class="ride-price">₹318</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <section class="profile-section">
+                <div class="container">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            
+                            <div class="profile-info">
+                                <h2 class="profile-name" id="profile-name">Loading...</h2>
+                                <div class="profile-phone" id="profile-phone">+91 XXXXXXXXXX</div>
+                                <div class="profile-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">5.0 Rider Rating</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <div class="stat-number">127</div>
+                                <div class="stat-label">Total Rides</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">₹12,450</div>
+                                <div class="stat-label">Total Spent</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">4.2k</div>
+                                <div class="stat-label">Miles Traveled</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-menu">
+                            <div class="menu-item">
+                                <i class="fas fa-user"></i>
+                                <span>Personal Information</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="menu-item">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Payment Methods</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="menu-item">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="menu-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Privacy & Safety</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="menu-item">
+                                <i class="fas fa-headset"></i>
+                                <span>Help & Support</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

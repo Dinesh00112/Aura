@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Login</title>
+    <link rel="stylesheet" href="login-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="login-background">
+        <div class="road-container">
+            <div class="road">
+                <div class="road-line"></div>
+                <div class="road-line"></div>
+                <div class="road-line"></div>
+                <div class="road-line"></div>
+            </div>
+            <div class="moving-car">
+                <div class="car-body">
+                    <div class="car-window"></div>
+                    <div class="car-wheel wheel-front"></div>
+                    <div class="car-wheel wheel-rear"></div>
+                </div>
+            </div>
+            <div class="trees">
+                <div class="tree tree-1">🌳</div>
+                <div class="tree tree-2">🌲</div>
+                <div class="tree tree-3">🌳</div>
+                <div class="tree tree-4">🌲</div>
+            </div>
+            <div class="clouds">
+                <div class="cloud cloud-1">☁️</div>
+                <div class="cloud cloud-2">☁️</div>
+                <div class="cloud cloud-3">☁️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form Container -->
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <span class="logo-text">Aura</span>
+                </div>
+                <h1>Welcome Back</h1>
+                <p>Enter your mobile number to continue</p>
+            </div>
+            
+                        <div class="name-input-container">
+                            <input type="text" id="user-name" placeholder="Enter your full name" class="name-input">
+                        </div>
+                        <div class="error-message hidden" id="name-error">
+                            Please enter your full name
+                        </div>
+                        
+            <div class="login-form">
+                <div class="phone-input-group">
+                    <div class="phone-input-container">
+                        <div class="country-code">
+                            <img src="https://flagcdn.com/w40/in.png" alt="India" class="flag-icon">
+                            <span>+91</span>
+                        </div>
+                        <input type="tel" id="mobile-number" placeholder="Enter mobile number" maxlength="10" class="mobile-input">
+                    </div>
+                    <div class="error-message hidden" id="mobile-error">
+                        Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9
+                    </div>
+                </div>
+                
+                <button class="send-otp-btn" id="send-otp-btn" onclick="sendOTP()">
+                    <span class="btn-text">Send OTP</span>
+                    <div class="button-loader hidden">
+                        <div class="spinner"></div>
+                    </div>
+                </button>
+                
+                <div class="otp-section hidden" id="otp-section">
+                    <div class="otp-header">
+                        <h3>Enter OTP</h3>
+                        <p>We've sent a 6-digit code to <span id="masked-number"></span></p>
+                    </div>
+                    
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" data-index="0">
+                        <input type="text" class="otp-input" maxlength="1" data-index="1">
+                        <input type="text" class="otp-input" maxlength="1" data-index="2">
+                        <input type="text" class="otp-input" maxlength="1" data-index="3">
+                        <input type="text" class="otp-input" maxlength="1" data-index="4">
+                        <input type="text" class="otp-input" maxlength="1" data-index="5">
+                    </div>
+                    
+                    <div class="otp-actions">
+                        <button class="verify-otp-btn" onclick="verifyOTP()">
+                            Verify & Continue
+                        </button>
+                        <button class="resend-otp-btn" onclick="resendOTP()">
+                            Resend OTP
+                        </button>
+                    </div>
+                    
+                    <div class="otp-timer">
+                        Resend OTP in <span id="timer">30</span> seconds
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
